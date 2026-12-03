@@ -1,8 +1,4 @@
 # Hold Short - Flutter front end
-
-Complete, backend-free Flutter implementation of the **Hold Short** UI/UX specification
-(11 screens, all navigation flows). Data is simulated with local, in-memory repositories.
-
 ## Run it
 
 This archive contains the Dart sources, assets and config (no `android/` / `ios/` folders).
@@ -72,23 +68,7 @@ lib/
 | `FeedbackFormCubit` | Contact & Feedback form validation and simulated send |
 | `ProCubit` | price loading, simulated purchase and restore |
 
-## Assumptions / decisions
-
-* **Lessons and settings rows had no screens in the spec.** Academy lessons open a short practice
-  bottom sheet (2 questions each) so progress can change; About / Disclaimer / Privacy open text sheets and
-  Contact & Feedback opens a validated form (send is simulated).
-* **Filter button** (Incident Library) opens a sort + status sheet; the Academy header badge is decorative.
-* **Light Mode / System Default** need colours the spec does not give: a light palette was derived.
-* **Price**: the screenshot shows the placeholder "[Google Play price]"; the app shows a simulated `$4.99`.
-  Purchase/restore are simulated; Pro unlocks the three Pro incidents and persists.
-* Disclaimer checkbox starts **unchecked** (the screenshot shows the checked state) so the acknowledgement is explicit.
-* Dummy data: 6 incidents (3 free, 3 Pro), seeded so the screens match the screenshots
-  (2/6 replays, 2/5 lessons, US Airways 1549 at 2 of 5 decisions, 2 of 4 hangar aircraft).
-* Debrief adds a short "Lessons learned" list below "Contributing factors" (the onboarding promises it).
-* Bottom-nav "selected" pill: the screenshots disagree, so only the amber colour is used.
-* Pro entry from Settings is not implemented (the Settings screenshot has no Pro row).
 
 ## Dependencies
 
 `flutter_bloc`, `equatable`, `go_router`, `shared_preferences` (+ `flutter_lints` dev).
-No Firebase, no network, no database package.
