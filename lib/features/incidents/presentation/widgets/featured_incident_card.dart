@@ -27,7 +27,7 @@ class FeaturedIncidentCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              const Expanded(child: SectionLabel(AppStrings.featuredIncident)),
+              Expanded(child: SectionLabel(AppStrings.featuredIncident)),
               incident.isFree
                   ? TagPill(label: AppStrings.free, background: p.card)
                   : TagPill(label: AppStrings.pro, color: p.amberText, background: p.card),
@@ -70,7 +70,7 @@ class FeaturedIncidentCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            '${incident.difficulty.label}  ·  ${incident.durationMinutes} ${AppStrings.minutesShort}',
+            '${AppStrings.incidentDifficultyLabel(incident.difficulty.name)}  ·  ${incident.durationMinutes} ${AppStrings.minutesShort}',
             style: t.small,
           ),
           const SizedBox(height: 16),

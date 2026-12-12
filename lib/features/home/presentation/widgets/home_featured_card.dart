@@ -31,7 +31,7 @@ class HomeFeaturedCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SectionLabel(AppStrings.featuredIncident),
+                    SectionLabel(AppStrings.featuredIncident),
                     const SizedBox(height: 10),
                     Text(incident.name, style: t.cardTitle),
                     const SizedBox(height: 6),
@@ -54,7 +54,7 @@ class HomeFeaturedCard extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           Text(
-            '${incident.durationMinutes} ${AppStrings.minutesShort} · ${incident.difficulty.label}',
+            '${incident.durationMinutes} ${AppStrings.minutesShort} · ${AppStrings.incidentDifficultyLabel(incident.difficulty.name)}',
             style: t.caption,
           ),
           const SizedBox(height: 14),

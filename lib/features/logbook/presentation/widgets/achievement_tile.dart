@@ -37,7 +37,7 @@ class AchievementTile extends StatelessWidget {
           Icon(achievementIcon(entry.achievement.kind), size: 30, color: iconColor),
           const SizedBox(height: 12),
           Text(
-            entry.achievement.title,
+            AppStrings.achievementTitle(entry.achievement.kind.name),
             textAlign: TextAlign.center,
             style: t.bodyMedium.copyWith(
               fontSize: 13,

@@ -36,7 +36,7 @@ class ScenarioBriefingScreen extends StatelessWidget {
                         onPressed: () => context.pop(),
                         icon: Icon(Icons.arrow_back_ios_new_rounded, size: 20, color: p.textPrimary),
                       ),
-                      const SectionLabel(AppStrings.incidentBriefing),
+                      SectionLabel(AppStrings.incidentBriefing),
                     ],
                   ),
                 ),
@@ -76,7 +76,7 @@ class _BriefingBody extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     final t = context.text;
-    final moment = 'Moment 01 / ${incident.momentTitle}';
+    final moment = AppStrings.momentLabel(incident.momentTitle);
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(AppSpacing.screen, 8, AppSpacing.screen, 24),
@@ -122,11 +122,11 @@ class _BriefingBody extends StatelessWidget {
         _tileRow(
           BriefingInfoTile(
             label: AppStrings.estimatedDuration,
-            value: '${incident.durationMinutes} minutes',
+            value: '${incident.durationMinutes} ${AppStrings.minutesShort}',
           ),
           BriefingInfoTile(
             label: AppStrings.difficulty,
-            value: incident.difficulty.label,
+            value: AppStrings.incidentDifficultyLabel(incident.difficulty.name),
             valueColor: p.amberText,
           ),
         ),
@@ -138,9 +138,9 @@ class _BriefingBody extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SectionLabel(AppStrings.yourRole),
+              SectionLabel(AppStrings.yourRole),
               const SizedBox(height: 8),
-              Text('You are acting as the ${incident.role}.', style: t.heading),
+              Text(AppStrings.actingAs(incident.role), style: t.heading),
               const SizedBox(height: 6),
               Text(incident.roleTask, style: t.body.copyWith(color: p.textSecondary)),
             ],

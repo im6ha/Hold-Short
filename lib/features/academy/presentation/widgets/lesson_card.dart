@@ -54,15 +54,15 @@ class LessonCard extends StatelessWidget {
               const SizedBox(width: 12),
               Icon(lessonIcon(lesson.topic), size: 22, color: accent),
               const SizedBox(width: 10),
-              Expanded(child: Text(lesson.title, style: t.itemTitle)),
+              Expanded(child: Text(AppStrings.lessonTitle(lesson.id, lesson.title), style: t.itemTitle)),
             ],
           ),
           const SizedBox(height: 10),
-          Text(lesson.summary, style: t.small),
+          Text(AppStrings.lessonSummary(lesson.id, lesson.summary), style: t.small),
           const SizedBox(height: 14),
           Row(
             children: [
-              Expanded(child: Text(lesson.levelAndDuration, style: t.caption)),
+              Expanded(child: Text(AppStrings.lessonLevelDuration(lesson.level, lesson.durationMinutes), style: t.caption)),
               _StatusLabel(entry: entry),
             ],
           ),

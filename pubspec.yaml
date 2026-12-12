@@ -1,26 +1,48 @@
 name: hold_short
-description: Hold Short - make the call. Educational aviation incident replays and ATC learning.
+description: Hold Short - aviation incident replay and training app.
 publish_to: "none"
 version: 1.0.0+1
 
 environment:
-  sdk: ">=3.4.0 <4.0.0"
+  sdk: ">=3.6.0 <4.0.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  flutter_bloc: ^8.1.6
-  equatable: ^2.0.5
-  go_router: ^14.6.2
-  shared_preferences: ^2.3.2
+  flutter_localizations:
+    sdk: flutter
+
+  # State management and navigation
+  flutter_bloc: ^9.1.0
+  equatable: ^2.0.7
+  go_router: ^14.8.1
+
+  # Networking and storage
+  http: ^1.2.2
+  shared_preferences: ^2.3.4
+  sqflite: ^2.4.1
+  flutter_secure_storage: ^9.2.4
+
+  # Google sign-in. The code uses the 6.x API (GoogleSignIn(scopes:, serverClientId:)),
+  # so do not upgrade to 7.x without rewriting google_id_token_provider.dart.
+  google_sign_in: ^6.2.2
+
+  # Firebase (analytics + push)
+  firebase_core: ^3.12.1
+  firebase_analytics: ^11.4.4
+  firebase_messaging: ^15.2.4
+  # Uses the named-argument API (initialize(settings: ...), show(id: ...)).
+  flutter_local_notifications: ^20.0.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^4.0.0
+  flutter_lints: ^5.0.0
+  sqflite_common_ffi: ^2.3.4
 
 flutter:
   uses-material-design: true
+
   fonts:
     - family: Inter
       fonts:

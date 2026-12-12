@@ -11,6 +11,13 @@ enum IncidentSort {
   const IncidentSort(this.label);
 
   final String label;
+
+  String get localizedLabel => switch (this) {
+        IncidentSort.recommended => AppStrings.sortRecommended,
+        IncidentSort.newest => AppStrings.sortNewest,
+        IncidentSort.shortest => AppStrings.sortShortest,
+        IncidentSort.easiest => AppStrings.sortEasiest,
+      };
 }
 
 enum IncidentStatusFilter {
@@ -22,6 +29,13 @@ enum IncidentStatusFilter {
   const IncidentStatusFilter(this.label);
 
   final String label;
+
+  String get localizedLabel => switch (this) {
+        IncidentStatusFilter.all => AppStrings.allCategories,
+        IncidentStatusFilter.notStarted => AppStrings.notStarted,
+        IncidentStatusFilter.inProgress => AppStrings.inProgress,
+        IncidentStatusFilter.completed => AppStrings.completed,
+      };
 }
 
 class IncidentLibraryState extends Equatable {
@@ -110,6 +124,7 @@ class IncidentLibraryState extends Equatable {
     IncidentSort? sort,
     IncidentStatusFilter? statusFilter,
     String? errorMessage,
+    bool clearErrorMessage = false,
   }) {
     return IncidentLibraryState(
       status: status ?? this.status,
@@ -118,7 +133,7 @@ class IncidentLibraryState extends Equatable {
       category: clearCategory ? null : (category ?? this.category),
       sort: sort ?? this.sort,
       statusFilter: statusFilter ?? this.statusFilter,
-      errorMessage: errorMessage ?? this.errorMessage,
+      errorMessage: clearErrorMessage ? null : (errorMessage ?? this.errorMessage),
     );
   }
 

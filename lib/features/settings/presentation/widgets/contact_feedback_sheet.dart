@@ -18,7 +18,7 @@ Future<void> showContactFeedbackSheet(BuildContext context) {
       create: (_) => FeedbackFormCubit(),
       child: ContactFeedbackSheet(
         onSent: () => messenger.showSnackBar(
-          const SnackBar(content: Text(AppStrings.feedbackSent)),
+          SnackBar(content: Text(AppStrings.feedbackSent)),
         ),
       ),
     ),
@@ -43,35 +43,6 @@ class _ContactFeedbackSheetState extends State<ContactFeedbackSheet> {
     _email.dispose();
     _message.dispose();
     super.dispose();
-  }
-
-  InputDecoration _decoration(
-    BuildContext context, {
-    required String label,
-    required String hint,
-    String? error,
-  }) {
-    final p = context.palette;
-    final t = context.text;
-    OutlineInputBorder border(Color color) => OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.button),
-          borderSide: BorderSide(color: color),
-        );
-    return InputDecoration(
-      labelText: label,
-      hintText: hint,
-      errorText: error,
-      labelStyle: t.small,
-      hintStyle: t.body.copyWith(color: p.textSecondary),
-      floatingLabelStyle: t.small.copyWith(color: p.cyan),
-      filled: true,
-      fillColor: p.background,
-      border: border(p.border),
-      enabledBorder: border(p.border),
-      focusedBorder: border(p.cyan),
-      errorBorder: border(Theme.of(context).colorScheme.error),
-      focusedErrorBorder: border(Theme.of(context).colorScheme.error),
-    );
   }
 
   @override
@@ -112,33 +83,25 @@ class _ContactFeedbackSheetState extends State<ContactFeedbackSheet> {
               const SizedBox(height: 4),
               Text(AppStrings.feedbackIntro, style: t.small),
               const SizedBox(height: 20),
-              TextField(
+              AppTextField(
                 controller: _email,
+                label: AppStrings.emailLabel,
+                hint: AppStrings.emailHint,
+                errorText: state.emailError,
                 onChanged: cubit.emailChanged,
                 keyboardType: TextInputType.emailAddress,
                 textInputAction: TextInputAction.next,
-                style: t.bodyLarge,
-                decoration: _decoration(
-                  context,
-                  label: AppStrings.emailLabel,
-                  hint: AppStrings.emailHint,
-                  error: state.emailError,
-                ),
               ),
               const SizedBox(height: 14),
-              TextField(
+              AppTextField(
                 controller: _message,
+                label: AppStrings.messageLabel,
+                hint: AppStrings.messageHint,
+                errorText: state.messageError,
                 onChanged: cubit.messageChanged,
                 keyboardType: TextInputType.multiline,
                 minLines: 4,
                 maxLines: 6,
-                style: t.bodyLarge,
-                decoration: _decoration(
-                  context,
-                  label: AppStrings.messageLabel,
-                  hint: AppStrings.messageHint,
-                  error: state.messageError,
-                ),
               ),
               const SizedBox(height: 8),
               Text(AppConfig.contactEmail, style: t.caption),

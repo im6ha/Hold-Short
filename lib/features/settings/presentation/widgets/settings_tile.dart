@@ -7,6 +7,7 @@ class SettingsTile extends StatelessWidget {
     super.key,
     required this.icon,
     required this.label,
+    this.subtitle,
     this.trailing,
     this.onTap,
     this.selected = false,
@@ -14,6 +15,9 @@ class SettingsTile extends StatelessWidget {
 
   final IconData icon;
   final String label;
+
+  /// Optional second line (e.g. the account's email).
+  final String? subtitle;
   final Widget? trailing;
   final VoidCallback? onTap;
 
@@ -38,7 +42,19 @@ class SettingsTile extends StatelessWidget {
                 Icon(icon, size: 24, color: selected ? p.amberText : p.textSecondary),
                 const SizedBox(width: 16),
                 Expanded(
-                  child: Text(label, style: context.text.bodyLarge.copyWith(fontWeight: FontWeight.w500)),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        label,
+                        style: context.text.bodyLarge.copyWith(fontWeight: FontWeight.w500),
+                      ),
+                      if (subtitle != null) ...[
+                        const SizedBox(height: 2),
+                        Text(subtitle!, style: context.text.caption),
+                      ],
+                    ],
+                  ),
                 ),
                 if (trailing != null) trailing!,
               ],

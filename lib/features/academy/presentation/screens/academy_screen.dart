@@ -75,13 +75,13 @@ class AcademyScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SectionLabel(AppStrings.academyProgress),
+            SectionLabel(AppStrings.academyProgress),
             const SizedBox(height: 10),
             Row(
               children: [
                 Expanded(
                   child: Text(
-                    '${state.completedCount} of ${state.totalCount} lessons complete',
+                    AppStrings.academyLessonsProgress(state.completedCount, state.totalCount),
                     style: t.sectionTitle.copyWith(fontSize: 19),
                   ),
                 ),

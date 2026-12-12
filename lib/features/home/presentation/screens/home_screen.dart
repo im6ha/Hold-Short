@@ -5,6 +5,7 @@ import 'package:hold_short/core/constants/app_constants.dart';
 import 'package:hold_short/core/router/app_routes.dart';
 import 'package:hold_short/core/theme/app_theme.dart';
 import 'package:hold_short/core/widgets/core_widgets.dart';
+import 'package:hold_short/features/auth/logic/auth_cubit.dart';
 import 'package:hold_short/features/home/logic/home_cubit.dart';
 import 'package:hold_short/features/home/presentation/widgets/continue_learning_card.dart';
 import 'package:hold_short/features/home/presentation/widgets/explore_tile.dart';
@@ -44,6 +45,10 @@ class _HomeContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final p = context.palette;
     final t = context.text;
+    final nickname = context.select((AuthCubit auth) => auth.state.user?.nickname);
+    final greeting = (nickname == null || nickname.trim().isEmpty)
+        ? AppStrings.welcomeBack
+        : AppStrings.welcomeBackTo(nickname);
     final continueEntry = state.continueEntry;
     final featured = state.featuredEntry;
 
@@ -65,7 +70,7 @@ class _HomeContent extends StatelessWidget {
             ),
           ],
         ),
-        Text(AppStrings.welcomeBack, style: t.screenTitle.copyWith(fontSize: 24)),
+        Text(greeting, style: t.screenTitle.copyWith(fontSize: 24)),
         const SizedBox(height: 20),
         if (continueEntry != null) ...[
           ContinueLearningCard(

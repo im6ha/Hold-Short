@@ -76,7 +76,7 @@ class IncidentLibraryScreen extends StatelessWidget {
                   for (final category in IncidentCategory.values) ...[
                     const SizedBox(width: 8),
                     CategoryChip(
-                      label: category.label,
+                      label: AppStrings.incidentCategoryLabel(category.name),
                       selected: state.category == category,
                       onTap: () => cubit.selectCategory(category),
                     ),
@@ -152,7 +152,7 @@ class IncidentLibraryScreen extends StatelessWidget {
               TextButton(
                 onPressed: cubit.resetFilters,
                 style: TextButton.styleFrom(foregroundColor: p.cyan),
-                child: const Text(AppStrings.clearFilters),
+                child: Text(AppStrings.clearFilters),
               ),
             ],
           ),

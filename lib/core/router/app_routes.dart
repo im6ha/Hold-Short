@@ -3,13 +3,18 @@
 class AppRoutes {
   AppRoutes._();
 
+  static const String splash = '/splash';
   static const String onboarding = '/onboarding';
+  static const String login = '/login';
+  static const String register = '/register';
   static const String home = '/home';
   static const String incidents = '/incidents';
   static const String academy = '/academy';
   static const String logbook = '/logbook';
   static const String settings = '/settings';
   static const String pro = '/pro';
+  static const String adminDashboard = '/admin';
+  static const String adminIncidents = '/admin/incidents';
 
   static const String incidentPattern = '/incident/:id';
   static const String replayPattern = '/replay/:id';

@@ -30,14 +30,14 @@ class IncidentCard extends StatelessWidget {
               Expanded(child: Text(incident.name, style: t.itemTitle)),
               const SizedBox(width: 8),
               incident.isFree
-                  ? const TagPill(label: AppStrings.free)
+                  ? TagPill(label: AppStrings.free)
                   : TagPill(label: AppStrings.pro, color: p.amberText),
             ],
           ),
           const SizedBox(height: 6),
-          Text(incident.yearAndCategory, style: t.small),
+          Text('${incident.year} · ${AppStrings.incidentCategoryLabel(incident.category.name)}', style: t.small),
           const SizedBox(height: 4),
-          Text(incident.difficultyAndDuration, style: t.small),
+          Text('${AppStrings.incidentDifficultyLabel(incident.difficulty.name)} · ${incident.durationMinutes} ${AppStrings.minutesShort}', style: t.small),
           const SizedBox(height: 12),
           Row(
             children: [

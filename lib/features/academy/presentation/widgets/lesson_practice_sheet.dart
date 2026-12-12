@@ -66,7 +66,7 @@ class _Question extends StatelessWidget {
                 children: [
                   SectionLabel('${AppStrings.lessonLabel} ${state.lesson.numberLabel}'),
                   const SizedBox(height: 4),
-                  Text(state.lesson.title, style: t.sectionTitle),
+                  Text(AppStrings.lessonTitle(state.lesson.id, state.lesson.title), style: t.sectionTitle),
                 ],
               ),
             ),
@@ -78,17 +78,17 @@ class _Question extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 16),
-        Text('Question ${state.questionIndex + 1} of $total', style: t.caption),
+        Text(AppStrings.questionProgress(state.questionIndex + 1, total), style: t.caption),
         const SizedBox(height: 8),
         AppProgressBar(value: (state.questionIndex + (state.checked ? 1 : 0)) / total, height: 4),
         const SizedBox(height: 20),
-        Text(question.prompt, style: t.heading.copyWith(height: 1.35)),
+        Text(AppStrings.lessonPrompt(question.id, question.prompt), style: t.heading.copyWith(height: 1.35)),
         const SizedBox(height: 16),
         for (var i = 0; i < question.options.length; i++)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: _AnswerTile(
-              text: question.options[i],
+              text: AppStrings.lessonOption(question.id, i, question.options[i]),
               selected: state.selectedIndex == i,
               checked: state.checked,
               isCorrect: i == question.correctIndex,
@@ -111,7 +111,7 @@ class _Question extends StatelessWidget {
                   style: t.itemTitle.copyWith(color: state.isCorrect ? p.cyan : errorColor),
                 ),
                 const SizedBox(height: 6),
-                Text(question.explanation, style: t.body),
+                Text(AppStrings.lessonExplanation(question.id, question.explanation), style: t.body),
               ],
             ),
           ),
@@ -202,7 +202,7 @@ class _Completed extends StatelessWidget {
         const SizedBox(height: 16),
         Text(AppStrings.lessonCompleteTitle, style: t.sectionTitle),
         const SizedBox(height: 6),
-        Text(state.lesson.title, style: t.small),
+        Text(AppStrings.lessonTitle(state.lesson.id, state.lesson.title), style: t.small),
         const SizedBox(height: 12),
         Text(
           AppStrings.lessonCompleteBody,

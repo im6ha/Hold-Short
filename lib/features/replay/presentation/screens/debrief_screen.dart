@@ -59,7 +59,7 @@ class DebriefScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const SectionLabel(AppStrings.historicalOutcome),
+                    SectionLabel(AppStrings.historicalOutcome),
                     const SizedBox(height: 10),
                     Text(debrief.outcomeTitle, style: t.cardTitle.copyWith(fontSize: 26)),
                     const SizedBox(height: 12),

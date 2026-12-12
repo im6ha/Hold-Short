@@ -35,6 +35,11 @@ class OnboardingScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        const Align(
+                          alignment: Alignment.centerRight,
+                          child: AppLanguageSelector(),
+                        ),
+                        const SizedBox(height: 4),
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -84,7 +89,7 @@ class OnboardingScreen extends StatelessWidget {
                         const SizedBox(height: 12),
                         const Divider(),
                         const SizedBox(height: 16),
-                        const SectionLabel(AppStrings.learnThroughExploration),
+                        SectionLabel(AppStrings.learnThroughExploration),
                         const SizedBox(height: 10),
                         Text(
                           AppStrings.onboardingDisclaimer,

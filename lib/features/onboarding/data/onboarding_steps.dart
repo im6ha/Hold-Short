@@ -1,4 +1,7 @@
+import 'package:hold_short/l10n/app_strings.dart';
+
 /// Copy for the three "Brief / Decide / Debrief" cards.
+
 enum OnboardingTone { cyan, amber }
 
 class OnboardingStep {
@@ -15,23 +18,23 @@ class OnboardingStep {
   final OnboardingTone tone;
 }
 
-const List<OnboardingStep> onboardingSteps = [
+List<OnboardingStep> get onboardingSteps => [
   OnboardingStep(
     number: '01',
-    title: 'Brief',
-    description: 'Understand the situation, aircraft and your assigned role.',
+    title: AppStrings.onboardingBrief,
+    description: AppStrings.onboardingBriefDescription,
     tone: OnboardingTone.cyan,
   ),
   OnboardingStep(
     number: '02',
-    title: 'Decide',
-    description: 'Make decisions at important moments during an incident.',
+    title: AppStrings.onboardingDecide,
+    description: AppStrings.onboardingDecideDescription,
     tone: OnboardingTone.amber,
   ),
   OnboardingStep(
     number: '03',
-    title: 'Debrief',
-    description: 'Discover the historical outcome and lessons learned.',
+    title: AppStrings.onboardingDebrief,
+    description: AppStrings.onboardingDebriefDescription,
     tone: OnboardingTone.cyan,
   ),
 ];

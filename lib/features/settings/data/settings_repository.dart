@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' show ThemeMode;
+import 'package:flutter/material.dart' show Locale, ThemeMode;
 import 'package:hold_short/core/database/local_store.dart';
 
 /// Persists user preferences and the "onboarding completed" flag.
@@ -6,6 +6,7 @@ class SettingsRepository {
   SettingsRepository(this._store);
 
   static const String _themeKey = 'settings.theme_mode';
+  static const String _localeKey = 'settings.locale';
   static const String _soundKey = 'settings.sound_enabled';
   static const String _hapticKey = 'settings.haptic_enabled';
   static const String _onboardingKey = 'onboarding.completed';
@@ -21,6 +22,14 @@ class SettingsRepository {
   }
 
   Future<void> writeThemeMode(ThemeMode mode) => _store.setString(_themeKey, mode.name);
+
+  Locale readLocale() {
+    final languageCode = _store.getString(_localeKey);
+    return languageCode == 'fr' ? const Locale('fr') : const Locale('en');
+  }
+
+  Future<void> writeLocale(Locale locale) =>
+      _store.setString(_localeKey, locale.languageCode == 'fr' ? 'fr' : 'en');
 
   bool readSoundEnabled() => _store.getBool(_soundKey, defaultValue: true);
 

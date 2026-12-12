@@ -38,7 +38,7 @@ class AircraftCard extends StatelessWidget {
             style: t.itemTitle.copyWith(color: unlocked ? p.textPrimary : p.textSecondary),
           ),
           const SizedBox(height: 4),
-          Text(entry.aircraft.description, style: t.small),
+          Text(AppStrings.aircraftDescription(entry.aircraft.id, entry.aircraft.description), style: t.small),
           const SizedBox(height: 10),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -47,7 +47,7 @@ class AircraftCard extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  unlocked ? AppStrings.unlocked : entry.unlockHint,
+                  unlocked ? AppStrings.unlocked : AppStrings.aircraftUnlockHint(entry.unlockHint),
                   style: t.bodyMedium.copyWith(color: tint, fontSize: 13),
                 ),
               ),

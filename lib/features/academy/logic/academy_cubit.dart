@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hold_short/features/academy/data/lesson_repository.dart';
 import 'package:hold_short/features/academy/data/models/lesson.dart';
 import 'package:hold_short/features/academy/data/models/lesson_entry.dart';
-import 'package:hold_short/l10n/app_strings.dart';
 
 part 'academy_state.dart';
 
@@ -26,7 +25,7 @@ class AcademyCubit extends Cubit<AcademyState> {
       emit(AcademyState(status: AcademyStatus.loaded, entries: entries));
     } catch (_) {
       if (isClosed) return;
-      emit(const AcademyState(status: AcademyStatus.failure, errorMessage: AppStrings.errorGeneric));
+      emit(AcademyState(status: AcademyStatus.failure, ));
     }
   }
 

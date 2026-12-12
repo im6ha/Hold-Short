@@ -33,7 +33,7 @@ class IncidentLibraryCubit extends Cubit<IncidentLibraryState> {
       emit(state.copyWith(status: LibraryStatus.loaded, entries: _buildEntries(incidents)));
     } catch (_) {
       if (isClosed) return;
-      emit(state.copyWith(status: LibraryStatus.failure, errorMessage: AppStrings.errorGeneric));
+      emit(state.copyWith(status: LibraryStatus.failure, clearErrorMessage: true));
     }
   }
 

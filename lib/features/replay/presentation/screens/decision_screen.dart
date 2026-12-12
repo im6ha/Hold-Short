@@ -38,7 +38,7 @@ class DecisionScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const SectionLabel(AppStrings.theSituation),
+                      SectionLabel(AppStrings.theSituation),
                       const SizedBox(height: 8),
                       Text(decision.situation, style: t.body),
                     ],

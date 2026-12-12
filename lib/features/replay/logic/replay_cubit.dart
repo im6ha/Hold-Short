@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:hold_short/core/analytics/analytics_service.dart';
 import 'package:hold_short/core/services/feedback_service.dart';
 import 'package:hold_short/features/incidents/data/incident_repository.dart';
 import 'package:hold_short/features/incidents/data/models/decision.dart';
@@ -11,10 +12,16 @@ part 'replay_state.dart';
 /// Confirmed choices are saved to the repository after every decision, so a
 /// replay can be left and continued later from Home or the briefing.
 class ReplayCubit extends Cubit<ReplayState> {
-  ReplayCubit(this._incidents, this._feedback) : super(const ReplayState());
+  ReplayCubit(
+    this._incidents,
+    this._feedback, {
+    AnalyticsService analytics = const AnalyticsService(),
+  })  : _analytics = analytics,
+        super(const ReplayState());
 
   final IncidentRepository _incidents;
   final FeedbackService _feedback;
+  final AnalyticsService _analytics;
 
   void start(String incidentId, {bool resume = false}) {
     final incident = _incidents.findById(incidentId);
@@ -23,6 +30,10 @@ class ReplayCubit extends Cubit<ReplayState> {
       return;
     }
 
+    _analytics.logEvent(
+      'incident_replay_started',
+      parameters: {'incident_id': incidentId, 'resumed': resume ? 1 : 0},
+    );
     final total = incident.decisions.length;
     var saved = <String>[];
     if (resume) {
@@ -71,6 +82,10 @@ class ReplayCubit extends Cubit<ReplayState> {
 
     final chosen = [...state.chosenOptionIds.take(state.decisionIndex), selected];
     _incidents.saveProgress(incident.id, chosen);
+    _analytics.logEvent(
+      'incident_decision_confirmed',
+      parameters: {'incident_id': incident.id, 'decision_index': state.decisionIndex},
+    );
     _feedback.confirm();
     emit(
       state.copyWith(

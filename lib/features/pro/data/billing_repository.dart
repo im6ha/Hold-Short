@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:hold_short/core/config/app_config.dart';
 import 'package:hold_short/core/database/local_store.dart';
+import 'package:hold_short/features/auth/data/models/auth_user.dart';
 
 enum RestoreResult { restored, nothingToRestore }
 
@@ -21,8 +22,19 @@ class BillingRepository {
   final Duration purchaseLatency;
 
   final StreamController<bool> _proChanges = StreamController<bool>.broadcast();
+  UserRole? _accountRole;
 
-  bool get isPro => _store.getBool(_proKey);
+  /// Once signed in, the database role is authoritative; the legacy local flag
+  /// is only retained for older isolated/demo flows without an account role.
+  UserRole? get accountRole => _accountRole;
+  bool get usesServerRole => _accountRole != null;
+  bool get isPro => _accountRole == null ? _store.getBool(_proKey) : _accountRole == UserRole.pro;
+
+  void setAccountRole(UserRole? role) {
+    final before = isPro;
+    _accountRole = role;
+    if (before != isPro && !_proChanges.isClosed) _proChanges.add(isPro);
+  }
 
   Stream<bool> get proChanges => _proChanges.stream;
 
@@ -34,6 +46,8 @@ class BillingRepository {
 
   Future<void> purchase() async {
     await Future<void>.delayed(purchaseLatency);
+    // A signed-in account can only receive Pro through its server role.
+    if (_accountRole != null) return;
     await _store.setBool(_proKey, true);
     if (!_proChanges.isClosed) _proChanges.add(true);
   }

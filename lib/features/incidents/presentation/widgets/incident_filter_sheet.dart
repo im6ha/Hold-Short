@@ -46,12 +46,12 @@ class IncidentFilterSheet extends StatelessWidget {
                           }
                         : null,
                     style: TextButton.styleFrom(foregroundColor: p.cyan),
-                    child: const Text(AppStrings.resetFilters),
+                    child: Text(AppStrings.resetFilters),
                   ),
                 ],
               ),
               const SizedBox(height: 12),
-              const SectionLabel(AppStrings.sortBy),
+              SectionLabel(AppStrings.sortBy),
               const SizedBox(height: 4),
               for (final sort in IncidentSort.values)
                 InkWell(
@@ -62,13 +62,13 @@ class IncidentFilterSheet extends StatelessWidget {
                       children: [
                         AppRadioDot(selected: state.sort == sort),
                         const SizedBox(width: 14),
-                        Text(sort.label, style: t.bodyLarge),
+                        Text(sort.localizedLabel, style: t.bodyLarge),
                       ],
                     ),
                   ),
                 ),
               const SizedBox(height: 16),
-              const SectionLabel(AppStrings.showStatus),
+              SectionLabel(AppStrings.showStatus),
               const SizedBox(height: 12),
               Wrap(
                 spacing: 8,
@@ -76,7 +76,7 @@ class IncidentFilterSheet extends StatelessWidget {
                 children: [
                   for (final filter in IncidentStatusFilter.values)
                     CategoryChip(
-                      label: filter.label,
+                      label: filter.localizedLabel,
                       selected: state.statusFilter == filter,
                       onTap: () => cubit.setStatusFilter(filter),
                     ),

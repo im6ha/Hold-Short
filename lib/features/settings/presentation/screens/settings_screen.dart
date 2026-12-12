@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:hold_short/core/constants/app_constants.dart';
 import 'package:hold_short/core/theme/app_theme.dart';
 import 'package:hold_short/core/widgets/core_widgets.dart';
+import 'package:hold_short/features/auth/logic/auth_cubit.dart';
 import 'package:hold_short/features/settings/logic/settings_cubit.dart';
 import 'package:hold_short/features/settings/presentation/widgets/contact_feedback_sheet.dart';
 import 'package:hold_short/features/settings/presentation/widgets/info_sheet.dart';
@@ -25,6 +26,7 @@ class SettingsScreen extends StatelessWidget {
         child: BlocBuilder<SettingsCubit, SettingsState>(
           builder: (context, state) {
             final cubit = context.read<SettingsCubit>();
+            final user = context.select((AuthCubit auth) => auth.state.user);
 
             Widget themeTile(ThemeMode mode, IconData icon, String label) {
               final selected = state.themeMode == mode;
@@ -56,12 +58,59 @@ class SettingsScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      if (user != null) ...[
+                        SettingsSection(
+                          title: AppStrings.account,
+                          children: [
+                            SettingsTile(
+                              icon: Icons.person_outline,
+                              label: user.nickname,
+                              subtitle: user.usesGoogle
+                                  ? '${user.email} · ${AppStrings.signedInWithGoogle}'
+                                  : user.email,
+                            ),
+                            SettingsTile(
+                              icon: Icons.logout,
+                              label: AppStrings.signOut,
+                              onTap: () => _confirmSignOut(context),
+                              trailing: Icon(Icons.chevron_right, size: 24, color: p.textSecondary),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 28),
+                      ],
                       SettingsSection(
                         title: AppStrings.appearance,
                         children: [
                           themeTile(ThemeMode.system, Icons.desktop_windows_outlined, AppStrings.systemDefault),
                           themeTile(ThemeMode.light, Icons.wb_sunny_outlined, AppStrings.lightMode),
                           themeTile(ThemeMode.dark, Icons.dark_mode_outlined, AppStrings.darkMode),
+                        ],
+                      ),
+                      const SizedBox(height: 28),
+                      SettingsSection(
+                        title: AppStrings.language,
+                        children: [
+                          SettingsTile(
+                            icon: Icons.language,
+                            label: AppStrings.english,
+                            subtitle: state.locale.languageCode == 'en'
+                                ? AppStrings.languageSubtitle
+                                : null,
+                            selected: state.locale.languageCode == 'en',
+                            trailing: AppRadioDot(selected: state.locale.languageCode == 'en'),
+                            onTap: () => cubit.setLocale(const Locale('en')),
+                          ),
+                          SettingsTile(
+                            icon: Icons.translate,
+                            label: AppStrings.french,
+                            subtitle: state.locale.languageCode == 'fr'
+                                ? AppStrings.languageSubtitle
+                                : null,
+                            selected: state.locale.languageCode == 'fr',
+                            trailing: AppRadioDot(selected: state.locale.languageCode == 'fr'),
+                            onTap: () => cubit.setLocale(const Locale('fr')),
+                          ),
                         ],
                       ),
                       const SizedBox(height: 28),
@@ -133,7 +182,7 @@ class SettingsScreen extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 28),
-                      const SectionLabel(AppStrings.applicationInformation),
+                      SectionLabel(AppStrings.applicationInformation),
                       const SizedBox(height: 14),
                       Row(
                         children: [
@@ -176,6 +225,39 @@ class SettingsScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  Future<void> _confirmSignOut(BuildContext context) async {
+    final p = context.palette;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        backgroundColor: p.card,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: BorderSide(color: p.border),
+        ),
+        title: Text(AppStrings.signOutTitle, style: context.text.heading),
+        content: Text(AppStrings.signOutBody, style: context.text.body),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            style: TextButton.styleFrom(foregroundColor: p.textSecondary),
+            child: Text(AppStrings.cancelAction),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            style: TextButton.styleFrom(foregroundColor: p.amberText),
+            child: Text(AppStrings.signOut),
+          ),
+        ],
+      ),
+    );
+    // The router sends the user to the login screen once the session ends.
+    if (confirmed == true && context.mounted) {
+      await context.read<AuthCubit>().signOut();
+    }
   }
 
   Widget _linkTile(IconData icon, String label, VoidCallback onTap, AppPalette p) {

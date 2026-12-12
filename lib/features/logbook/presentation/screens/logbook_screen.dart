@@ -96,7 +96,7 @@ class LogbookScreen extends StatelessWidget {
             AppProgressBar(value: summary.progress),
             const SizedBox(height: 10),
             Text(
-              '${summary.activitiesDone} of ${summary.activitiesTotal} learning activities completed',
+              AppStrings.learningActivitiesProgress(summary.activitiesDone, summary.activitiesTotal),
               style: t.caption,
             ),
           ],
@@ -123,7 +123,7 @@ class LogbookScreen extends StatelessWidget {
         children: [
           Expanded(child: Text(AppStrings.myHangar, style: t.sectionTitle)),
           Text(
-            '${summary.collectedCount} OF ${summary.hangar.length} ${AppStrings.collected}',
+            AppStrings.collectedAircraftProgress(summary.collectedCount, summary.hangar.length),
             style: t.caption.copyWith(
               color: p.cyan,
               fontSize: 11,

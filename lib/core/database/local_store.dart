@@ -1,8 +1,8 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Tiny key/value wrapper around [SharedPreferences]. It stores user
-/// preferences only (theme, onboarding flag, Pro unlock). All learning
-/// data comes from the in-memory dummy repositories.
+/// Tiny key/value wrapper around [SharedPreferences] for lightweight settings
+/// such as theme and onboarding state. Incident content and replay progress
+/// are persisted separately in the local SQLite database.
 class LocalStore {
   LocalStore(this._prefs);
 

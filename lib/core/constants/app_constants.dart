@@ -6,6 +6,13 @@ class AppConstants {
   static const String appVersion = '1.0.0';
   static const String fontFamily = 'Inter';
   static const int minFeedbackLength = 10;
+
+  // Account rules. Keep in sync with backend/hold_short_api/validation.py.
+  static const int nicknameMinLength = 2;
+  static const int nicknameMaxLength = 30;
+  static const int passwordMinLength = 8;
+  static const int passwordMaxLength = 128;
+  static const int emailMaxLength = 254;
 }
 
 class AppSpacing {

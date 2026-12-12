@@ -36,7 +36,7 @@ class PriceCard extends StatelessWidget {
             TextButton(
               onPressed: cubit.load,
               style: TextButton.styleFrom(foregroundColor: p.cyan),
-              child: const Text(AppStrings.retry),
+              child: Text(AppStrings.retry),
             ),
           ],
         );

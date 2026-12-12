@@ -101,6 +101,25 @@ class ProScreen extends StatelessWidget {
                       const SizedBox(height: 14),
                       if (state.isPro)
                         _UnlockedCard(onContinue: () => context.pop())
+                      else if (cubit.usesServerRole)
+                        Card(
+                          child: Padding(
+                            padding: const EdgeInsets.all(18),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(AppStrings.proAssignedByAdmin, style: t.heading),
+                                const SizedBox(height: 8),
+                                Text(AppStrings.proContactToRequest, style: t.body.copyWith(color: p.textSecondary)),
+                                const SizedBox(height: 16),
+                                SecondaryButton(
+                                  label: AppStrings.continueFree,
+                                  onPressed: () => context.pop(),
+                                ),
+                              ],
+                            ),
+                          ),
+                        )
                       else ...[
                         PriceCard(state: state),
                         const SizedBox(height: 14),
@@ -114,7 +133,7 @@ class ProScreen extends StatelessWidget {
                                     height: 18,
                                     child: CircularProgressIndicator(strokeWidth: 2, color: p.cyan),
                                   )
-                                : const Text(AppStrings.restorePurchase),
+                                : Text(AppStrings.restorePurchase),
                           ),
                         ),
                         const SizedBox(height: 8),

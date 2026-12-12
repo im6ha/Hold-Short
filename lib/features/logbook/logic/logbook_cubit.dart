@@ -4,7 +4,6 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hold_short/features/logbook/data/logbook_repository.dart';
 import 'package:hold_short/features/logbook/data/models/logbook_models.dart';
-import 'package:hold_short/l10n/app_strings.dart';
 
 part 'logbook_state.dart';
 
@@ -27,7 +26,7 @@ class LogbookCubit extends Cubit<LogbookState> {
       emit(LogbookState(status: LogbookStatus.loaded, summary: summary));
     } catch (_) {
       if (isClosed) return;
-      emit(const LogbookState(status: LogbookStatus.failure, errorMessage: AppStrings.errorGeneric));
+      emit(LogbookState(status: LogbookStatus.failure, ));
     }
   }
 

@@ -12,6 +12,9 @@ class ProCubit extends Cubit<ProState> {
 
   final BillingRepository _billing;
 
+  /// Signed-in users receive Pro access through their server-side role.
+  bool get usesServerRole => _billing.usesServerRole;
+
   Future<void> load() async {
     emit(state.copyWith(priceStatus: PriceStatus.loading));
     try {
@@ -25,12 +28,12 @@ class ProCubit extends Cubit<ProState> {
   }
 
   Future<void> purchase() async {
-    if (state.isBusy || state.isPro || state.priceStatus != PriceStatus.ready) return;
+    if (usesServerRole || state.isBusy || state.isPro || state.priceStatus != PriceStatus.ready) return;
     emit(state.copyWith(activity: ProActivity.purchasing));
     try {
       await _billing.purchase();
       if (isClosed) return;
-      emit(state.copyWith(isPro: true, activity: ProActivity.idle, event: ProEvent.purchased));
+      emit(state.copyWith(isPro: _billing.isPro, activity: ProActivity.idle, event: _billing.isPro ? ProEvent.purchased : ProEvent.purchaseFailed));
     } catch (_) {
       if (isClosed) return;
       emit(state.copyWith(activity: ProActivity.idle, event: ProEvent.purchaseFailed));

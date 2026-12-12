@@ -61,7 +61,7 @@ class ReplayScreen extends StatelessWidget {
               Text(AppStrings.incidentNotFound, style: context.text.body),
               TextButton(
                 onPressed: () => context.go(AppRoutes.home),
-                child: const Text(AppStrings.back),
+                child: Text(AppStrings.back),
               ),
             ],
           ),
@@ -108,12 +108,12 @@ class _LeaveReplayDialog extends StatelessWidget {
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
           style: TextButton.styleFrom(foregroundColor: p.textSecondary),
-          child: const Text(AppStrings.stay),
+          child: Text(AppStrings.stay),
         ),
         TextButton(
           onPressed: () => Navigator.of(context).pop(true),
           style: TextButton.styleFrom(foregroundColor: p.amberText),
-          child: const Text(AppStrings.leave),
+          child: Text(AppStrings.leave),
         ),
       ],
     );

@@ -5,7 +5,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hold_short/features/incidents/data/incident_repository.dart';
 import 'package:hold_short/features/incidents/data/models/incident_entry.dart';
 import 'package:hold_short/features/pro/data/billing_repository.dart';
-import 'package:hold_short/l10n/app_strings.dart';
 
 part 'home_state.dart';
 
@@ -30,7 +29,7 @@ class HomeCubit extends Cubit<HomeState> {
       emit(_buildLoaded());
     } catch (_) {
       if (isClosed) return;
-      emit(const HomeState(status: HomeStatus.failure, errorMessage: AppStrings.errorGeneric));
+      emit(HomeState(status: HomeStatus.failure, ));
     }
   }
 

@@ -1,8 +1,9 @@
 import 'package:equatable/equatable.dart';
-import 'package:flutter/material.dart' show ThemeMode;
+import 'package:flutter/material.dart' show Locale, ThemeMode;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hold_short/core/services/feedback_service.dart';
 import 'package:hold_short/features/settings/data/settings_repository.dart';
+import 'package:hold_short/l10n/app_strings.dart';
 
 part 'settings_state.dart';
 
@@ -14,10 +15,12 @@ class SettingsCubit extends Cubit<SettingsState> {
         super(
           SettingsState(
             themeMode: repository.readThemeMode(),
+            locale: repository.readLocale(),
             soundEnabled: repository.readSoundEnabled(),
             hapticEnabled: repository.readHapticEnabled(),
           ),
         ) {
+    AppStrings.setLocale(state.locale);
     _applyFeedbackSettings();
   }
 
@@ -28,6 +31,14 @@ class SettingsCubit extends Cubit<SettingsState> {
     if (mode == state.themeMode) return;
     emit(state.copyWith(themeMode: mode));
     _repository.writeThemeMode(mode);
+  }
+
+  Future<void> setLocale(Locale locale) async {
+    final normalized = locale.languageCode == 'fr' ? const Locale('fr') : const Locale('en');
+    if (normalized == state.locale) return;
+    AppStrings.setLocale(normalized);
+    emit(state.copyWith(locale: normalized));
+    await _repository.writeLocale(normalized);
   }
 
   void setSoundEnabled(bool value) {
